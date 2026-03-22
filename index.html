@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FM Technologies — Custom Software Development | Brisbane, Australia</title>
+    <meta name="description" content="FM Technologies is a Brisbane-based software development company specialising in custom web and mobile applications for small and medium businesses.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0a0f1a;
+            --paper: #f8f7f4;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --muted: #64748b;
+            --border: #e2e0dc;
+            --card-bg: #ffffff;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(248, 247, 244, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--ink); }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5.5vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+        }
+
+        h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 540px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 100px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--ink);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--ink);
+            transform: translateY(-2px);
+        }
+
+        /* ─── SERVICES ─── */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 24px;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 56px;
+            line-height: 1.2;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #7c3aed);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .service-card:hover::after { opacity: 1; }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        /* ─── ABOUT ─── */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 48px;
+            margin-top: 32px;
+        }
+
+        .stat-item h4 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -1px;
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .about-visual {
+            background: linear-gradient(135deg, var(--ink) 0%, #1e293b 100%);
+            border-radius: var(--radius);
+            padding: 48px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 60%);
+        }
+
+        .code-block {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.9;
+            position: relative;
+        }
+
+        .code-block .comment { color: #64748b; }
+        .code-block .keyword { color: #7c3aed; }
+        .code-block .string { color: #22d3ee; }
+        .code-block .fn { color: #fbbf24; }
+
+        /* ─── CONTACT ─── */
+        .contact-section {
+            background: var(--ink);
+            color: #fff;
+            border-radius: var(--radius);
+            padding: 72px 48px;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .contact-section .section-title { color: #fff; margin-bottom: 16px; }
+
+        .contact-sub {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+        }
+
+        .contact-email {
+            font-size: 1.3rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .contact-email:hover { opacity: 0.8; }
+
+        .contact-details {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .about-content { grid-template-columns: 1fr; }
+            .stats-row { gap: 32px; }
+            .contact-section { padding: 48px 24px; }
+            .contact-details { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">FM<span>.</span>Technologies</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>We build software that <span class="highlight">grows your business</span></h1>
+            <p class="hero-sub">Custom web and mobile applications for small and medium businesses. Modern, reliable, and scalable technology solutions tailored to your needs.</p>
+            <div class="cta-group">
+                <a href="#contact" class="btn btn-primary">Get in touch</a>
+                <a href="#services" class="btn btn-outline">Our services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+        <p class="section-label">What we do</p>
+        <h2 class="section-title">End-to-end development<br>for modern businesses</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>Full-stack web applications built with modern frameworks. Dashboards, SaaS platforms, e-commerce, and internal tools that scale with your business.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Mobile Apps</h3>
+                <p>Cross-platform mobile applications for iOS and Android. Native performance with a single codebase using React Native and Expo.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>AI-Powered Tools</h3>
+                <p>Integrate artificial intelligence into your workflows. From smart automation to natural language processing, we make AI practical for your business.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud Infrastructure</h3>
+                <p>Reliable cloud architecture on AWS, GCP, or Railway. We handle deployment, monitoring, and scaling so you can focus on your customers.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔗</div>
+                <h3>API Integrations</h3>
+                <p>Connect your systems with third-party services. Payment gateways, CRMs, social platforms, and custom API development.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Support & Maintenance</h3>
+                <p>Ongoing technical support, bug fixes, performance monitoring, and feature updates. We don't disappear after launch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <p class="section-label">About us</p>
+        <h2 class="section-title">Technology partner,<br>not just a vendor</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>FM Technologies is a Brisbane-based software development company specialising in custom web and mobile applications for small and medium businesses.</p>
+                <p>We help businesses grow their digital presence through modern, reliable, and scalable technology solutions. Whether you need a customer-facing app, an internal dashboard, or smart automation to streamline your operations, we deliver quality software tailored to your needs.</p>
+                <p>Our approach is simple: understand your business first, then build the right technology. No unnecessary complexity, no buzzword-driven decisions — just solid engineering that solves real problems.</p>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h4>50+</h4>
+                        <p>Projects delivered</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>5★</h4>
+                        <p>Client rating</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>24h</h4>
+                        <p>Response time</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="code-block">
+                    <span class="comment">// What drives us</span><br><br>
+                    <span class="keyword">const</span> <span class="fn">fmTechnologies</span> = {<br>
+                    &nbsp;&nbsp;mission: <span class="string">"Build software that matters"</span>,<br>
+                    &nbsp;&nbsp;location: <span class="string">"Brisbane, AU"</span>,<br>
+                    &nbsp;&nbsp;stack: [<span class="string">"TypeScript"</span>, <span class="string">"React"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"React Native"</span>, <span class="string">"Node.js"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"PostgreSQL"</span>, <span class="string">"AWS"</span>],<br>
+                    &nbsp;&nbsp;values: [<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Ship quality, not quantity"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Communicate early and often"</span>,<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Keep it simple"</span>,<br>
+                    &nbsp;&nbsp;]<br>
+                    };
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+        <div class="contact-section">
+            <p class="section-label" style="color: #64748b;">Get in touch</p>
+            <h2 class="section-title">Let's build something<br>great together</h2>
+            <p class="contact-sub">Have a project in mind? We'd love to hear about it.</p>
+            <a href="/cdn-cgi/l/email-protection#e685898892878592a6808b9283858e88898a89818f8395c8828390" class="contact-email"><span class="__cf_email__" data-cfemail="42212d2c3623213602242f3627212a2c2d2e2d252b27316c262734">[email&#160;protected]</span></a>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <strong>Location</strong>
+                    Brisbane, QLD, Australia
+                </div>
+                <div class="contact-item">
+                    <strong>Hours</strong>
+                    Mon – Fri, 9am – 5pm AEST
+                </div>
+                <div class="contact-item">
+                    <strong>Response</strong>
+                    Within 24 hours
+                </div>
+            </div>
+        </div>
+    </section>
